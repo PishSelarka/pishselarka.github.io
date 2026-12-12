@@ -1786,6 +1786,11 @@ addEventListener('pointerup', (e) => {
   cur.down = false;
   if (e.pointerType === 'touch') cur.present = false;
 });
+addEventListener('pointercancel', (e) => {
+  cur.down = false;
+  if (e.pointerType !== 'mouse') { cur.present = false; setOver(false); }
+  btn.pressTarget = 0;
+});
 
 function press(on, x, y) {
   btn.pressTarget = on ? 1 : 0;
