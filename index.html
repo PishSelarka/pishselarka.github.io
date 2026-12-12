@@ -439,6 +439,8 @@
   .tl-role{ font-family:var(--font-display); font-size:20px; line-height:var(--tl-role-line); font-weight:600; letter-spacing:-.015em; }
   .tl-date{ font-family:var(--font-mono); font-size:11.5px; color:var(--text-faint); letter-spacing:.05em; }
   .tl-org{ font-size:14.5px; color:var(--accent-2); margin-bottom:11px; font-weight:500; }
+  .tl-org a{ color:inherit; text-decoration:underline; text-decoration-color:rgba(255,122,69,.4); text-underline-offset:3px; transition:text-decoration-color .2s ease; }
+  .tl-org a:hover{ text-decoration-color:currentColor; }
   .tl-item.is-education .tl-org{ margin-bottom:0; }
   .tl-desc{ color:var(--text-dim); font-size:15.5px; line-height:1.66; max-width:700px; margin-bottom:13px; }
   .tl-tags{ display:flex; flex-wrap:wrap; gap:8px; }
@@ -1297,7 +1299,7 @@ function renderExperience(exp){
   document.getElementById('timeline').innerHTML = exp.items.map(item => `
     <div class="tl-item${item.type === 'education' ? ' is-education' : ''}">
       <div class="tl-head"><span class="tl-role">${esc(item.role)}</span><span class="tl-date">${esc(item.date)}</span></div>
-      <div class="tl-org">${esc(item.org)}</div>
+      <div class="tl-org">${item.orgUrl ? `<a href="${esc(item.orgUrl)}" target="_blank" rel="noopener">${esc(item.org)}</a>` : esc(item.org)}</div>
       ${item.desc ? `<p class="tl-desc">${esc(item.desc)}</p>` : ''}
       ${item.tags && item.tags.length ? `<div class="tl-tags">${item.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
     </div>
@@ -1855,7 +1857,7 @@ async function initStage(){
     /* work section: two pages on one canvas, drawn in points (360 wide per page) so type stays sharp on the glass */
     const TW = 1536, TH = 1074, PW = TW / 2, U = PW / 360, PHU = TH / U;
     const PAL = ['#FF7A45', '#4CC2FF', '#B58CFF', '#3DDBB0', '#FF6B93', '#FFC857', '#7BA7FF'];
-    const ROW0 = 86, ROWH = 50, ROWBOX = 40;
+    const ROW0 = 86, ROWH = Math.min(50, Math.floor((PHU - 148) / Math.max(N, 1))), ROWBOX = Math.min(40, ROWH - 6);   // rows shrink to leave room for the counter and progress bar
     const uiCv = mk(TW, TH), uc = uiCv.getContext('2d'), uiTex = tex(uiCv);
     let projIdx = -1, uiDirty = true;
     const drawUI = () => {

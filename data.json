@@ -525,7 +525,8 @@
         "role": "Freelance Senior iOS & Flutter Developer",
         "date": "OCT 2026 — PRESENT",
         "org": "Krida Bytes",
-        "desc": "Building the NewsKida iOS app in Swift and SwiftUI — news feeds, search, read-aloud, localization and video reels, including reel playback, pagination, bug fixes and testing on simulators and devices.",
+        "orgUrl": "https://kridabytes.com",
+        "desc": "Built the NewsKida iOS app, now live on the App Store, in Swift and SwiftUI — news feeds, search, read-aloud, localization and video reels, including reel playback, pagination, bug fixes and testing on simulators and devices.",
         "tags": [
           "Swift & SwiftUI",
           "Video reels",
@@ -634,6 +635,27 @@
     "moreLinkLabel": "Ask about any project in detail →",
     "moreLinkUrl": "mailto:selarka.pish@gmail.com",
     "items": [
+      {
+        "id": "newskida",
+        "title": "NewsKida",
+        "category": "News · Gujarati Short-News App",
+        "role": "Freelance iOS Developer — Krida Bytes",
+        "description": "Freelance iOS development of NewsKida, a Gujarati news app that gathers stories from trusted sources and shows each one as just the headline and the facts. Built in Swift and SwiftUI on MVVM and Clean Architecture — news feeds, search, read-aloud, localization and short-form video reels, including reel playback, pagination, bug fixes and testing on simulators and devices. Now live on the App Store.",
+        "tags": [
+          "Swift",
+          "SwiftUI",
+          "Video Reels",
+          "Freelance"
+        ],
+        "icon": "cards",
+        "video": "",
+        "links": [
+          {
+            "label": "App Store ↗",
+            "url": "https://apps.apple.com/us/app/newskida/id6830513353"
+          }
+        ]
+      },
       {
         "id": "collabcrm",
         "title": "CollabCRM",
