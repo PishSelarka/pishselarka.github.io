@@ -831,6 +831,26 @@
     .lit:hover::before, .lit:hover::after{ opacity:1; }
   }
 
+  /* ---------- light effects (ported from React Bits, see the licence note above initEffects) ---------- */
+  /* aurora: a WebGL band of light behind the hero and the contact section, under the Duo and over the background glow */
+  .aurora-sky{ position:absolute; left:0; right:0; top:0; height:0; z-index:0; pointer-events:none; overflow:hidden; opacity:0; transition:opacity 1.2s ease; }
+  .aurora-sky.on{ opacity:1; }
+  .aurora-sky canvas{ display:block; width:100%; height:100%; }
+  .aurora-hero{ -webkit-mask-image:linear-gradient(#000 55%, transparent); mask-image:linear-gradient(#000 55%, transparent); }
+  .aurora-contact{ -webkit-mask-image:linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image:linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+  /* star border: a point of light that runs round the edge of a button */
+  .star-border{ position:relative; isolation:isolate; }
+  .star-border__light{ position:absolute; z-index:-1; pointer-events:none; }
+  /* shiny text: a soft highlight sweeps across the words now and then */
+  @media (prefers-reduced-motion: no-preference){
+    .shiny-text{
+      background:linear-gradient(110deg, var(--accent) 40%, #EAF8FF 50%, var(--accent) 60%) 100% 0 / 260% 100% no-repeat;
+      -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+      animation:shine 4.2s ease-in-out infinite;
+    }
+    @keyframes shine{ 0%{ background-position:100% 0; } 55%, 100%{ background-position:0 0; } }
+  }
+
   /* ---------- responsive ---------- */
   /* the bar tightens first, then folds into the menu icon before the links can wrap or touch the logo */
   @media (max-width:1280px){
@@ -876,6 +896,67 @@
     .ft-1{ right:-1%; } .ft-2{ left:-2%; } .ft-3{ right:-1%; }
     #contact{ padding:70px 0; }
   }
+
+  /* ---------- Split Gap hero (adapted from "Split Gap Hero" by Kedhareswer Naidu, 21st.dev, MIT) ---------- */
+  .split-hero{ padding:118px 0 64px; text-align:center; }
+  .split-hero .hero-grid{ display:block; }
+  .split-copy{ display:flex; flex-direction:column; align-items:center; }
+  .split-hero .hero-id{ justify-content:center; margin-bottom:18px; }
+  .split-hero .eyebrow{
+    margin-bottom:0; border-left:none; border-radius:12px; padding:9px 18px;
+    background:linear-gradient(90deg, rgba(255,122,69,0), rgba(255,122,69,.2) 50%, rgba(255,122,69,0));
+  }
+  .split-row{
+    --duo-w:clamp(300px, 36vw, 500px);
+    position:relative; width:100%; margin:6px 0 4px;
+    display:grid; grid-template-columns:1fr var(--duo-w) 1fr; align-items:center; column-gap:clamp(10px, 1.6vw, 24px);
+    perspective:1100px;
+  }
+  .split-hero .hero-visual{ min-height:0; height:calc(var(--duo-w) * .74); padding:0; order:0; }
+  .split-half{
+    font-family:var(--font-display); font-weight:700; font-size:var(--split-fs, 64px);
+    line-height:1; letter-spacing:-.04em; white-space:nowrap; color:var(--text);
+    display:inline-block; padding:.08em 0 .14em; position:relative; z-index:2;
+    text-shadow:0 18px 40px rgba(0,0,0,.55);
+  }
+  .split-l{ justify-self:end; transform-origin:100% 50%; transform:rotateY(calc(18deg - var(--px, 0) * 8deg)) rotateX(calc(var(--py, 0) * 6deg)); }
+  .split-r{
+    justify-self:start; transform-origin:0 50%; transform:rotateY(calc(-18deg - var(--px, 0) * 8deg)) rotateX(calc(var(--py, 0) * 6deg));
+    background:linear-gradient(120deg, var(--accent) 10%, var(--accent-2) 90%); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .split-hero h1{ font-size:clamp(20px, 2.1vw, 27px); line-height:1.35; letter-spacing:-.01em; font-weight:600; color:var(--text-dim); max-width:760px; margin:14px auto 14px; }
+  .split-hero .hero-lede{ font-size:16px; max-width:640px; margin:0 auto 28px; }
+  .split-hero .hero-ctas{ justify-content:center; margin-bottom:36px; }
+  .split-hero .stat-row{ width:100%; max-width:860px; text-align:left; }
+  .split-hero.hero-in .hero-grid > .split-copy > .split-row{ animation:none; }
+
+  /* the horizon: a dark planet edge with a rim of light, drawn under the 3D stage so the Duo stands on it */
+  .split-horizon{ position:absolute; left:0; right:0; top:0; height:0; z-index:0; pointer-events:none; overflow:hidden;
+    -webkit-mask-image:linear-gradient(#000 70%, transparent); mask-image:linear-gradient(#000 70%, transparent); }
+  .split-horizon::before{
+    content:''; position:absolute; left:50%; top:160px; width:max(240vw, 2400px); aspect-ratio:1; border-radius:50%; transform:translateX(-50%);
+    background:radial-gradient(closest-side, #0b0f19 96%, #172238 99.3%, rgba(140,205,255,.7) 99.8%, transparent 100%);
+    box-shadow:0 -40px 120px -30px rgba(76,194,255,.30), 0 -10px 60px -20px rgba(255,122,69,.18);
+  }
+
+  .split-shadow{ position:absolute; left:50%; height:44px; transform:translate(-50%,-50%); border-radius:50%;
+    background:radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,.35) 55%, transparent); filter:blur(6px); }
+  @media (prefers-reduced-motion: no-preference){
+    @keyframes splitInL{ from{ opacity:0; transform:translate3d(45%,0,0) rotateY(70deg); } }
+    @keyframes splitInR{ from{ opacity:0; transform:translate3d(-45%,0,0) rotateY(-70deg); } }
+    .split-hero.hero-in .split-l{ animation:splitInL 1.3s var(--ease) .35s backwards; }
+    .split-hero.hero-in .split-r{ animation:splitInR 1.3s var(--ease) .35s backwards; }
+  }
+
+  /* narrow screens: the halves sit above and below the Duo, still leaning back a little */
+  @media (max-width:900px){
+    .split-hero{ padding:104px 0 52px; }
+    .split-row{ --duo-w:min(calc(100vw - 40px), 420px); grid-template-columns:1fr; row-gap:6px; }
+    .split-l, .split-r{ justify-self:center; transform-origin:50% 50%; }
+    .split-l{ transform:rotateX(18deg); }
+    .split-r{ transform:rotateX(-18deg); }
+    .split-hero .stat-row{ grid-template-columns:repeat(2,1fr); }
+  }
 </style>
 </head>
 <body>
@@ -894,23 +975,28 @@
 </header>
 
 <!-- ============ HERO ============ -->
-<section class="hero" id="home">
+<section class="hero split-hero" id="home">
   <div class="hero-glow" aria-hidden="true"></div>
+  <div class="split-horizon" id="splitHorizon" aria-hidden="true"></div>
   <div class="wrap hero-grid">
-    <div>
+    <div class="split-copy">
       <div class="hero-id">
         <div class="status-pill"><span class="pulse"></span> <span id="statusText"></span></div>
       </div>
       <div class="eyebrow" id="heroEyebrow"></div>
+      <!-- the headline breaks in two around the Duo; the full sentence below stays the real h1 -->
+      <div class="split-row" id="splitRow">
+        <span class="split-half split-l" id="splitL" aria-hidden="true"></span>
+        <div class="hero-visual">
+          <div class="tilt"><div class="duo-fallback" id="duoFallback" role="img" aria-label="A foldable iPhone Duo showing Piyush Selarka's projects and an ARKit session"></div></div>
+          <div id="deviceTags"></div>
+        </div>
+        <span class="split-half split-r" id="splitR" aria-hidden="true"></span>
+      </div>
       <h1 id="heroHeadline"></h1>
       <p class="hero-lede" id="heroLede"></p>
       <div class="hero-ctas" id="heroCtas"></div>
       <div class="stat-row" id="heroStats"></div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="tilt"><div class="duo-fallback" id="duoFallback" role="img" aria-label="A foldable iPhone Duo showing Piyush Selarka's projects and an ARKit session"></div></div>
-      <div id="deviceTags"></div>
     </div>
   </div>
 </section>
@@ -1153,7 +1239,7 @@ function restoreScroll(){
 
 fetch('data.json')
   .then(r => { if(!r.ok) throw new Error('fetch failed'); return r.json(); })
-  .then(data => { renderAll(data); restoreScroll(); initInteractions(); initMotion(); initStage(); })
+  .then(data => { renderAll(data); restoreScroll(); initInteractions(); initMotion(); initEffects(); initSplitHero(); initStage(); })
   .catch(err => {
     console.error('Failed to load data.json', err);
     document.getElementById('loadError').style.display = 'block';
@@ -1205,6 +1291,58 @@ function renderHero(hero, site){
   document.getElementById('deviceTags').innerHTML = hero.deviceTags.map((t, i) =>
     `<div class="float-tag ft-${i+1}">${esc(t)}</div>`
   ).join('');
+  const split = hero.split || ['Native iOS.', 'Built to ship.'];
+  document.getElementById('splitL').textContent = split[0];
+  document.getElementById('splitR').textContent = split[1];
+}
+
+/* Split Gap hero: adapted from "Split Gap Hero" by Kedhareswer Naidu on 21st.dev (MIT License).
+   The two halves size themselves so the longer one fills its side, the horizon is drawn under the
+   3D stage so the Duo stands on it, and the halves lean toward the pointer. */
+function initSplitHero(){
+  const row = document.getElementById('splitRow'), hero = document.querySelector('.split-hero');
+  const L = document.getElementById('splitL'), R = document.getElementById('splitR');
+  const sky = document.getElementById('splitHorizon'), stage = document.getElementById('stage3d');
+  if(!row || !L || !R) return;
+  if(sky && stage) stage.parentNode.insertBefore(sky, stage);     // under the Duo, over the page glow
+  const fit = () => {
+    const stacked = getComputedStyle(row).gridTemplateColumns.split(' ').length < 3;
+    const vis = row.querySelector('.hero-visual');
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    const side = stacked ? row.clientWidth : (row.clientWidth - vis.offsetWidth - gap * 2) / 2;
+    row.style.setProperty('--split-fs', '100px');
+    const widest = Math.max(L.scrollWidth, R.scrollWidth) || 1;
+    const fs = Math.max(26, Math.min(stacked ? 64 : 92, 100 * side * .96 / widest));
+    row.style.setProperty('--split-fs', fs.toFixed(1) + 'px');
+    if(sky){
+      const r = vis.getBoundingClientRect(), h = hero.getBoundingClientRect();
+      const top = r.top + scrollY + r.height * (stacked ? .7 : .62);
+      sky.style.top = (top - 160) + 'px';      // the layer starts above the rim so the rim's glow is not cut flat
+      sky.style.height = Math.max(400, h.bottom + scrollY - top + 280) + 'px';
+      let shadow = sky.querySelector('.split-shadow');
+      if(!shadow){ shadow = document.createElement('div'); shadow.className = 'split-shadow'; sky.appendChild(shadow); }
+      shadow.style.top = (r.top + scrollY + r.height * .9 - top + 160) + 'px';
+      shadow.style.width = (r.width * .86) + 'px';
+    }
+  };
+  fit();
+  document.fonts && document.fonts.ready.then(fit);
+  addEventListener('load', fit);
+  new ResizeObserver(fit).observe(row);
+  if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)').matches){
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const glide = () => {
+      x += (tx - x) * .08; y += (ty - y) * .08;
+      row.style.setProperty('--px', x.toFixed(3)); row.style.setProperty('--py', y.toFixed(3));
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > .002 ? requestAnimationFrame(glide) : 0;
+    };
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1;
+      if(!raf) raf = requestAnimationFrame(glide);
+    });
+    hero.addEventListener('pointerleave', () => { tx = ty = 0; if(!raf) raf = requestAnimationFrame(glide); });
+  }
 }
 
 function renderMarquee(items){
@@ -1719,6 +1857,303 @@ function initMotion(){
   }, { passive: true });
 }
 
+/* ============ light effects ============
+   Three pieces ported to plain JS from React Bits (https://reactbits.dev): SoftAurora, StarBorder and ShinyText (the last as CSS).
+   React Bits — MIT + Commons Clause License Condition v1.0 — Copyright (c) 2026 David Haz.
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files
+   (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge,
+   publish, and distribute the Software as part of an application, website, or product, subject to the following conditions:
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+   Commons Clause: you may not sell, sublicense, or redistribute the components themselves, alone, in a bundle, or as a ported version.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. */
+function initEffects(){
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const status = document.getElementById('statusText');
+  if(status) status.classList.add('shiny-text');
+  const hero = document.querySelector('.hero'), contact = document.getElementById('contact');
+  /* the sky: sky blue and a cool violet, with the ember of the page appearing where the colour drifts */
+  mountAurora(hero, 'aurora-hero', { color1:'#4CC2FF', color2:'#8A6BFF', bandHeight:.86, spectrum:.55, brightness:.85, opacity:.8, tilt:-5 });
+  mountAurora(contact, 'aurora-contact', { color1:'#4CC2FF', color2:'#FF7A45', bandHeight:.72, spectrum:.4, brightness:.85, opacity:.8, tilt:4 });
+  /* the two ways to reach him get the running light: the CV in the hero, the e-mail at the end */
+  const cv = document.querySelector('#heroCtas .btn-ghost'), mail = document.querySelector('#contactGrid a[href^="mailto:"]');
+  [cv, mail].forEach(el => el && starBorder(el, { color:'#FFB089', trailColor:'#4CC2FF', duration:4.5, glow:.7, calm }));
+}
+
+const AURORA_PULSES = 4;
+const AURORA_FRAG = `#version 300 es
+precision highp float;
+uniform vec2 uResolution; uniform float uFlow; uniform float uHue; uniform float uScale; uniform float uBrightness;
+uniform vec3 uColor1; uniform vec3 uColor2; uniform float uNoiseFreq; uniform float uNoiseAmp; uniform float uBandHeight;
+uniform float uBandSpread; uniform float uOctaveDecay; uniform float uLayerOffset; uniform vec2 uShift; uniform vec4 uCursor;
+uniform vec4 uPulses[${AURORA_PULSES}]; uniform float uSpectrum; uniform float uTilt; uniform vec3 uIntro; uniform float uOpacity;
+out vec4 fragColor;
+#define TAU 6.28318
+vec3 gradientHash(vec3 p){
+  p = vec3(dot(p, vec3(127.1, 311.7, 234.6)), dot(p, vec3(269.5, 183.3, 198.3)), dot(p, vec3(169.5, 283.3, 156.9)));
+  vec3 h = fract(sin(p) * 43758.5453123);
+  float phi = acos(2.0 * h.x - 1.0); float theta = TAU * h.y;
+  return vec3(cos(theta) * sin(phi), sin(theta) * cos(phi), cos(phi));
+}
+float quinticSmooth(float t){ float t2 = t * t; float t3 = t * t2; return 6.0 * t3 * t2 - 15.0 * t2 * t2 + 10.0 * t3; }
+vec3 cosineGradient(float t, vec3 a, vec3 b, vec3 c, vec3 d){ return a + b * cos(TAU * (c * t + d)); }
+float perlin3D(float amplitude, float frequency, float px, float py, float pz){
+  float x = px * frequency; float y = py * frequency;
+  float fx = floor(x); float fy = floor(y); float fz = floor(pz); float cx = ceil(x); float cy = ceil(y); float cz = ceil(pz);
+  vec3 g000 = gradientHash(vec3(fx, fy, fz)); vec3 g100 = gradientHash(vec3(cx, fy, fz));
+  vec3 g010 = gradientHash(vec3(fx, cy, fz)); vec3 g110 = gradientHash(vec3(cx, cy, fz));
+  vec3 g001 = gradientHash(vec3(fx, fy, cz)); vec3 g101 = gradientHash(vec3(cx, fy, cz));
+  vec3 g011 = gradientHash(vec3(fx, cy, cz)); vec3 g111 = gradientHash(vec3(cx, cy, cz));
+  float d000 = dot(g000, vec3(x - fx, y - fy, pz - fz)); float d100 = dot(g100, vec3(x - cx, y - fy, pz - fz));
+  float d010 = dot(g010, vec3(x - fx, y - cy, pz - fz)); float d110 = dot(g110, vec3(x - cx, y - cy, pz - fz));
+  float d001 = dot(g001, vec3(x - fx, y - fy, pz - cz)); float d101 = dot(g101, vec3(x - cx, y - fy, pz - cz));
+  float d011 = dot(g011, vec3(x - fx, y - cy, pz - cz)); float d111 = dot(g111, vec3(x - cx, y - cy, pz - cz));
+  float sx = quinticSmooth(x - fx); float sy = quinticSmooth(y - fy); float sz = quinticSmooth(pz - fz);
+  float ly0 = mix(mix(d000, d100, sx), mix(d010, d110, sx), sy);
+  float ly1 = mix(mix(d001, d101, sx), mix(d011, d111, sx), sy);
+  return amplitude * mix(ly0, ly1, sz);
+}
+float auroraGlow(float t, vec2 uv, float bend){
+  float noiseVal = 0.0; float freq = uNoiseFreq; float amp = uNoiseAmp; vec2 samplePos = uv * uScale;
+  for(float i = 0.0; i < 3.0; i += 1.0){ noiseVal += perlin3D(amp, freq, samplePos.x, samplePos.y, t); amp *= uOctaveDecay; freq *= 2.0; }
+  float yBand = uv.y * 10.0 - (uBandHeight + bend) * 10.0;
+  return 0.3 * max(exp(uBandSpread * (1.0 - 1.1 * uIntro.y * abs(noiseVal * uIntro.z + yBand))), 0.0);
+}
+vec2 turn(vec2 p, vec2 center){ float c = cos(uTilt); float s = sin(uTilt); vec2 d = p - center; return center + vec2(c * d.x - s * d.y, s * d.x + c * d.y); }
+void main(){
+  vec2 uv = gl_FragCoord.xy / uResolution.xy;
+  vec2 center = vec2(0.5 * uResolution.x / uResolution.y, 0.5);
+  vec2 screen = turn(gl_FragCoord.xy / uResolution.y, center);
+  vec2 cursor = turn(uCursor.xy, center);
+  vec2 field = screen + uShift;
+  float t = 0.4 * uFlow;
+  float reach = exp(-pow((screen.x - cursor.x) / 0.32, 2.0)) * uCursor.z;
+  float gap = cursor.y + uShift.y - uBandHeight;
+  float near = exp(-gap * gap / 0.16);
+  float bend = reach * gap * near * 0.55;
+  float pulse = 0.0;
+  for(int i = 0; i < ${AURORA_PULSES}; i++){
+    vec4 wave = uPulses[i];
+    if(wave.z <= 0.0) continue;
+    float x = (abs(screen.x - turn(wave.xy, center).x) - wave.w * 0.55) / (0.1 + wave.w * 0.06);
+    pulse += wave.z * exp(-x * x);
+  }
+  float boost = (1.0 + reach * near * 0.25 + pulse * 0.65) * uIntro.x;
+  float glow1 = auroraGlow(t, field, bend) * boost;
+  float glow2 = auroraGlow(t + uLayerOffset, field, bend) * boost;
+  vec3 gradient1 = mix(vec3(1.0), cosineGradient(uv.x + uHue * 0.2, vec3(0.5), vec3(0.5), vec3(1.0), vec3(0.3, 0.20, 0.20)), uSpectrum);
+  vec3 gradient2 = mix(vec3(1.0), cosineGradient(uv.x + uHue * 0.1, vec3(0.5), vec3(0.5), vec3(2.0, 1.0, 0.0), vec3(0.5, 0.20, 0.25)), uSpectrum);
+  vec3 col = 0.99 * glow1 * gradient1 * uColor1 + 0.99 * glow2 * gradient2 * uColor2;
+  col *= uBrightness;
+  float grain = (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
+  float alpha = clamp(length(col), 0.0, 1.0);
+  vec3 color = clamp(col, 0.0, 1.0);
+  fragColor = vec4(clamp(color * alpha + grain, 0.0, alpha) * uOpacity, alpha * uOpacity);
+}`;
+
+/* SoftAurora (React Bits), without React: the band follows the pointer a little and a tap sends a pulse up through it.
+   The layer sits in the page behind the stage canvas and is kept over its section's box. */
+function mountAurora(section, cls, opts){
+  if(!section) return;
+  const o = Object.assign({ speed:.6, scale:1.5, brightness:1, color1:'#f7f7f7', color2:'#e100ff', noiseFrequency:2.5, noiseAmplitude:1,
+    bandHeight:.5, bandSpread:1, octaveDecay:.1, layerOffset:0, colorSpeed:1, spectrum:1, tilt:0, influence:.25, opacity:1 }, opts);
+  const layer = document.createElement('div');
+  layer.className = `aurora-sky ${cls}`; layer.setAttribute('aria-hidden', 'true');
+  const canvas = document.createElement('canvas'); layer.appendChild(canvas);
+  document.getElementById('stage3d').before(layer);
+  const gl = canvas.getContext('webgl2', { alpha:true, premultipliedAlpha:true, antialias:false, depth:false, stencil:false, powerPreference:'low-power' });
+  const compile = (type, src) => { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null; };
+  const vs = gl && compile(gl.VERTEX_SHADER, `#version 300 es
+const vec2 corners[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
+void main(){ gl_Position = vec4(corners[gl_VertexID], 0.0, 1.0); }`);
+  const fs = gl && compile(gl.FRAGMENT_SHADER, AURORA_FRAG);
+  if(!gl || !vs || !fs){ layer.remove(); return; }            // no WebGL2: the page keeps its plain glow
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){ layer.remove(); return; }
+  const u = {};
+  for(let i = 0, n = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i < n; i++){ const info = gl.getActiveUniform(prog, i); u[info.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(prog, info.name); }
+  const hex = (h) => [0, 2, 4].map(i => parseInt(h.slice(1).slice(i, i + 2), 16) / 255);
+  const c1 = hex(o.color1), c2 = hex(o.color2), tilt = o.tilt * Math.PI / 180;
+  const vao = gl.createVertexArray();
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const smoother = (t) => { const x = clamp(t, 0, 1); return x * x * x * (x * (x * 6 - 15) + 10); };
+  const size = { w:1, h:1 }, pointer = { x:.5, y:.5, inside:false }, mouse = { x:.5, y:.5, presence:0 }, pulses = [], pulseData = new Float32Array(AURORA_PULSES * 4);
+  let flow = 0, hue = 0, opening = calm ? 1 : 0, raf = 0, last = 0, visible = true, pageVisible = document.visibilityState !== 'hidden', lost = false;
+
+  const place = () => {                                         // keep the layer over the section (and keep the canvas a light half-resolution)
+    const r = section.getBoundingClientRect(), top = r.top + scrollY;
+    layer.style.top = top + 'px'; layer.style.height = r.height + 'px';
+    size.w = Math.max(1, layer.clientWidth); size.h = Math.max(1, r.height);
+    const ratio = clamp(.35 + .04 * o.noiseFrequency * o.scale, .5, 1) * (innerWidth <= 680 ? .8 : 1);
+    const w = Math.max(1, Math.round(size.w * ratio)), h = Math.max(1, Math.round(size.h * ratio));
+    if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
+    wake();
+  };
+  const frame = (now) => {
+    raf = 0; if(lost) return;
+    const dt = clamp((now - last) / 1000 || 0, 0, .05); last = Math.max(last, now);
+    const pace = calm ? .35 : 1;
+    flow += dt * o.speed * pace; hue += dt * o.speed * o.colorSpeed * pace;
+    if(opening < 1) opening = Math.min(1, opening + dt / 2);
+    const follow = 1 - Math.exp(-dt / .325), tracking = pointer.inside;
+    mouse.x += ((tracking ? pointer.x : .5) - mouse.x) * follow; mouse.y += ((tracking ? pointer.y : .5) - mouse.y) * follow;
+    mouse.presence += ((tracking ? 1 : 0) - mouse.presence) * (1 - Math.exp(-dt / (tracking ? .45 : .8)));
+    for(let i = pulses.length - 1; i >= 0; i--){ pulses[i].age += dt; if(pulses[i].age >= 2.6) pulses.splice(i, 1); }
+    pulseData.fill(0);
+    pulses.forEach((p, i) => { pulseData[i * 4] = p.x; pulseData[i * 4 + 1] = p.y; pulseData[i * 4 + 2] = smoother(p.age / .18) * (1 - smoother((p.age - .18) / 2.42)); pulseData[i * 4 + 3] = p.age; });
+    const eased = 1 - Math.pow(1 - opening, 3), aspect = size.w / size.h, strength = Math.min(1, o.influence * 4) * mouse.presence;
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(prog); gl.bindVertexArray(vao);
+    gl.uniform2f(u.uResolution, canvas.width, canvas.height); gl.uniform1f(u.uFlow, flow); gl.uniform1f(u.uHue, hue);
+    gl.uniform1f(u.uScale, o.scale); gl.uniform1f(u.uBrightness, o.brightness);
+    gl.uniform3f(u.uColor1, c1[0], c1[1], c1[2]); gl.uniform3f(u.uColor2, c2[0], c2[1], c2[2]);
+    gl.uniform1f(u.uNoiseFreq, o.noiseFrequency); gl.uniform1f(u.uNoiseAmp, o.noiseAmplitude); gl.uniform1f(u.uBandHeight, o.bandHeight);
+    gl.uniform1f(u.uBandSpread, o.bandSpread); gl.uniform1f(u.uOctaveDecay, o.octaveDecay); gl.uniform1f(u.uLayerOffset, o.layerOffset);
+    gl.uniform2f(u.uShift, (mouse.x - .5) * o.influence, (mouse.y - .5) * o.influence);
+    gl.uniform4f(u.uCursor, mouse.x * aspect, mouse.y, strength, 0); gl.uniform4fv(u.uPulses, pulseData);
+    gl.uniform1f(u.uSpectrum, o.spectrum); gl.uniform1f(u.uTilt, tilt);
+    gl.uniform3f(u.uIntro, smoother(opening / .7), 1 + 3 * (1 - eased) * (1 - eased), .25 + .75 * eased); gl.uniform1f(u.uOpacity, o.opacity);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if(!layer.classList.contains('on')) layer.classList.add('on');
+    if(visible && pageVisible && (o.speed > 0 || opening < 1 || pulses.length)) raf = requestAnimationFrame(frame);
+  };
+  const wake = () => { if(raf || lost || !visible || !pageVisible) return; last = performance.now(); raf = requestAnimationFrame(frame); };
+  const locate = (e) => { const r = layer.getBoundingClientRect(); return { x:(e.clientX - r.left) / Math.max(1, r.width), y:1 - (e.clientY - r.top) / Math.max(1, r.height), inside:e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom }; };
+  addEventListener('pointermove', (e) => { if(e.pointerType !== 'mouse') return; Object.assign(pointer, locate(e)); }, { passive:true });
+  addEventListener('pointerdown', (e) => { const p = locate(e); if(!p.inside || calm) return; pulses.push({ x:p.x * (size.w / size.h), y:p.y, age:0 }); if(pulses.length > AURORA_PULSES) pulses.shift(); wake(); }, { passive:true });
+  document.documentElement.addEventListener('pointerleave', () => { pointer.inside = false; });
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); raf = 0; layer.remove(); });
+  new ResizeObserver(place).observe(document.body);
+  new IntersectionObserver((es) => { visible = es.some(e => e.isIntersecting); wake(); }).observe(layer);
+  document.addEventListener('visibilitychange', () => { pageVisible = document.visibilityState !== 'hidden'; wake(); });
+  addEventListener('load', place);
+  place();
+}
+
+/* StarBorder (React Bits), without React: one light runs round the button's edge with a fading trail; a hover sends it
+   once round fast, a press sends two lights out from the spot that was pressed. */
+function starBorder(el, opts){
+  const o = Object.assign({ color:'#ffffff', trailColor:'#ffffff', duration:4, thickness:1, trailLength:.3, glow:.6, calm:false }, opts);
+  const BLEED = 48, LAP = .9, TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), wrap = (v, t) => ((v % t) + t) % t;
+  const ease = (t) => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const rgba = (c, a) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${clamp(a, 0, 1).toFixed(3)})`;
+  const hex = (h) => [0, 2, 4].map(i => parseInt(h.slice(1).slice(i, i + 2), 16));
+  const head = hex(o.color), tail = hex(o.trailColor), WHITE = [255, 255, 255];
+  el.classList.add('star-border');
+  const canvas = document.createElement('canvas'); canvas.className = 'star-border__light'; canvas.setAttribute('aria-hidden', 'true');
+  el.prepend(canvas);
+  const ctx = canvas.getContext('2d'); if(!ctx) return;
+  const st = { w:0, h:0, r:0, dpr:1, phase:0, velocity:0, motion:0, lap:-1, time:0, flash:0, visible:true };
+  const pulses = [], pt = { x:0, y:0 };
+  let raf = 0, last = performance.now();
+
+  const outline = (w, h, rad) => {
+    const r = Math.max(0, Math.min(rad, w / 2, h / 2)), arc = Math.PI * r / 2, across = Math.max(0, w - 2 * r), down = Math.max(0, h - 2 * r);
+    const seg = [
+      { l:across, x:r, y:0, dx:1, dy:0, a:null }, { l:arc, x:w - r, y:r, a:-Math.PI / 2 },
+      { l:down, x:w, y:r, dx:0, dy:1, a:null }, { l:arc, x:w - r, y:h - r, a:0 },
+      { l:across, x:w - r, y:h, dx:-1, dy:0, a:null }, { l:arc, x:r, y:h - r, a:Math.PI / 2 },
+      { l:down, x:0, y:h - r, dx:0, dy:-1, a:null }, { l:arc, x:r, y:r, a:Math.PI }
+    ];
+    return { r, seg, total:Math.max(1, seg.reduce((s, g) => s + g.l, 0)) };
+  };
+  const pointAt = (sh, d) => {
+    let s = wrap(d, sh.total);
+    for(const g of sh.seg){
+      if(g.l > 0 && s <= g.l){
+        if(g.a === null){ pt.x = g.x + g.dx * s; pt.y = g.y + g.dy * s; }
+        else { const a = g.a + s / sh.r; pt.x = g.x + Math.cos(a) * sh.r; pt.y = g.y + Math.sin(a) * sh.r; }
+        return pt;
+      }
+      s -= g.l;
+    }
+    return pt;
+  };
+  const project = (sh, px, py) => {
+    let best = Infinity, found = 0, off = 0;
+    sh.seg.forEach(g => {
+      if(g.l > 0){
+        let s, x, y;
+        if(g.a === null){ s = clamp((px - g.x) * g.dx + (py - g.y) * g.dy, 0, g.l); x = g.x + g.dx * s; y = g.y + g.dy * s; }
+        else { let a = wrap(Math.atan2(py - g.y, px - g.x) - g.a, TAU); if(a > Math.PI / 2) a = a > Math.PI * 1.25 ? 0 : Math.PI / 2; s = a * sh.r; x = g.x + Math.cos(g.a + a) * sh.r; y = g.y + Math.sin(g.a + a) * sh.r; }
+        const d = (px - x) ** 2 + (py - y) ** 2; if(d < best){ best = d; found = off + s; }
+      }
+      off += g.l;
+    });
+    return found;
+  };
+  const shape = () => outline(Math.max(1, st.w - o.thickness), Math.max(1, st.h - o.thickness), st.r - o.thickness / 2);
+  const line = (x1, y1, x2, y2, w, style) => { ctx.lineWidth = w; ctx.strokeStyle = style; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+  const trail = (sh, at, len, sign, k) => {
+    if(len < .5 || k <= 0) return;
+    const steps = clamp(Math.ceil(len / 2), 2, 90);
+    pointAt(sh, at); let px = pt.x, py = pt.y;
+    for(let i = 1; i <= steps; i++){
+      pointAt(sh, at - sign * len * (i / steps));
+      const v = 1 - (i - .5) / steps, fade = v * v * k, tone = mix(mix(tail, head, v), WHITE, v ** 6 * .65);
+      ctx.lineCap = i === 1 ? 'round' : 'butt';
+      line(px, py, pt.x, pt.y, 2 + 6 * o.glow, rgba(tone, fade * .2 * o.glow));
+      line(px, py, pt.x, pt.y, o.thickness, rgba(tone, fade));
+      px = pt.x; py = pt.y;
+    }
+  };
+  const bloom = (x, y, k) => {
+    const reach = 12 + 40 * o.glow, g = ctx.createRadialGradient(x, y, 0, x, y, reach), a = .4 * o.glow * k;
+    g.addColorStop(0, rgba(head, a)); g.addColorStop(.2, rgba(head, a * .4)); g.addColorStop(.5, rgba(head, a * .1)); g.addColorStop(1, rgba(head, 0));
+    ctx.fillStyle = g; ctx.fillRect(x - reach, y - reach, reach * 2, reach * 2);
+  };
+  const measure = () => {
+    st.w = el.offsetWidth; st.h = el.offsetHeight; st.dpr = Math.min(devicePixelRatio || 1, 2);
+    st.r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+    const bx = el.clientLeft, by = el.clientTop;                // the canvas is placed from the padding edge, so step back over the border
+    Object.assign(canvas.style, { left:-(BLEED + bx) + 'px', top:-(BLEED + by) + 'px', width:(st.w + BLEED * 2) + 'px', height:(st.h + BLEED * 2) + 'px' });
+    canvas.width = Math.max(1, Math.round((st.w + BLEED * 2) * st.dpr)); canvas.height = Math.max(1, Math.round((st.h + BLEED * 2) * st.dpr));
+    wake();
+  };
+  const frame = (now) => {
+    raf = 0;
+    const dt = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now; st.time += dt;
+    const sh = shape(), total = sh.total, cruise = o.calm ? 0 : total / o.duration;
+    st.flash *= Math.exp(-dt / .22);
+    st.velocity += (cruise - st.velocity) * (1 - Math.exp(-dt / .45));
+    let extra = 0;
+    if(st.lap >= 0){ const before = ease(Math.min(1, st.lap / LAP)); st.lap += dt; extra = (ease(Math.min(1, st.lap / LAP)) - before) * total; if(st.lap >= LAP) st.lap = -1; }
+    st.motion = st.velocity + extra / dt;
+    st.phase = wrap(st.phase + st.velocity * dt + extra, total);
+    for(let i = pulses.length - 1; i >= 0; i--){ pulses[i].age += dt; if(pulses[i].age >= .65) pulses.splice(i, 1); }
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if(st.w > 2 && st.h > 2){
+      const off = (BLEED + o.thickness / 2) * st.dpr;
+      ctx.setTransform(st.dpr, 0, 0, st.dpr, off, off);
+      ctx.globalCompositeOperation = 'lighter';
+      const k = 1 + .6 * st.flash, speed = Math.abs(st.motion);
+      if(st.flash > .02){ ctx.lineWidth = o.thickness + 2 * o.glow; ctx.strokeStyle = rgba(head, st.flash * .32); ctx.beginPath(); ctx.roundRect(0, 0, Math.max(1, st.w - o.thickness), Math.max(1, st.h - o.thickness), Math.max(0, sh.r)); ctx.stroke(); }
+      const len = Math.min(speed * o.trailLength * o.duration, total * .6);
+      const still = clamp(1 - speed / Math.max(1, total / o.duration * .6), 0, 1), rest = (10 + 14 * o.glow + o.thickness * 2) * still;
+      trail(sh, st.phase, len, st.motion >= 0 ? 1 : -1, Math.min(1, k));
+      if(still > .01){ trail(sh, st.phase, rest, 1, still); trail(sh, st.phase, rest, -1, still); }
+      pulses.forEach(p => {
+        const prog = p.age / .65, fade = (1 - prog) ** 2, travel = total / 2 * (1 - (1 - Math.min(1, p.age / .5)) ** 2), t2 = Math.min(travel, total * .16);
+        [1, -1].forEach(way => { const front = p.origin + way * travel; trail(sh, front, t2, way, fade); pointAt(sh, front); bloom(pt.x, pt.y, fade * .8); });
+      });
+      pointAt(sh, st.phase); bloom(pt.x, pt.y, Math.min(1.3, k));
+    }
+    const moving = cruise !== 0 || st.lap >= 0 || Math.abs(st.motion) > .05;
+    if(st.visible && (moving || pulses.length || st.flash > .01)) raf = requestAnimationFrame(frame);
+  };
+  const wake = () => { if(raf || !st.visible) return; last = performance.now(); raf = requestAnimationFrame(frame); };
+  const local = (e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  el.addEventListener('pointerenter', () => { if(st.lap < 0 && !o.calm) st.lap = 0; wake(); });
+  el.addEventListener('pointerdown', (e) => { const [x, y] = local(e); pulses.push({ origin:project(shape(), x - o.thickness / 2, y - o.thickness / 2), age:0 }); if(pulses.length > 4) pulses.shift(); st.flash = 1; wake(); });
+  el.addEventListener('focus', () => { if(el.matches(':focus-visible') && st.lap < 0 && !o.calm) st.lap = 0; wake(); });
+  new ResizeObserver(measure).observe(el);
+  new IntersectionObserver((es) => { st.visible = es.some(e => e.isIntersecting); wake(); }).observe(el);
+  measure();
+}
+
 /* ============ the stage ============
    One fixed three.js canvas sits behind the page. A foldable "iPhone Duo" travels between three anchors that are
    ordinary boxes in the layout: the hero, a sticky column beside the project list, and the contact section.
@@ -1926,7 +2361,7 @@ async function initStage(){
 
     /* ---- states: where the device sits and what its screen shows in each part of the page ---- */
     const STATES = {
-      hero:    { comp: [3.5, 2.5], tags: 1, mode: 0, yaw: -.16, pitch: -.04, fold: 0, yo: .75 },
+      hero:    { comp: [3.5, 2.5], tags: 0, mode: 0, yaw: -.16, pitch: -.04, fold: 0, yo: 0 },   /* split hero: the Duo stands centred between the halves, no lift */
       work:    { comp: [3.0, 2.2], tags: 0, mode: 1, yaw: -.1, pitch: -.02, fold: -.015, yo: 0 },
       contact: { comp: [3.5, 2.5], tags: 0, mode: 0, yaw: .12, pitch: -.04, fold: .01, yo: 0 },
     };
