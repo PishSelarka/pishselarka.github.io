@@ -742,8 +742,8 @@
         "video": ""
       },
       {
-        "id": "miarkit",
-        "title": "MIARKitExamples",
+        "id": "arfacetryon",
+        "title": "ARFaceTryOn",
         "category": "ARKit · Face Tracking & AR Try-On",
         "role": "ARKit Developer — MindInventory",
         "description": "An open-source ARKit sample project demonstrating real-time face tracking and virtual try-on — anchoring glasses, eye lenses, lipstick and a moustache to a tracked face mesh so the effects hold as the head moves. Published as a reference implementation for developers building face-based AR on iOS.",
@@ -899,7 +899,7 @@
       },
       {
         "q": "Do you build augmented reality?",
-        "a": "Yes — ARKit and SceneKit for 3D visualisation and product AR, plus CoreML and Vision for on-device intelligence. I built two open-source AR projects at MindInventory: MIARKitExamples, a set of ARKit/SceneKit reference samples, and ARCarRims, a 3D car-rim visualiser."
+        "a": "Yes — ARKit and SceneKit for 3D visualisation and product AR, plus CoreML and Vision for on-device intelligence. I built two open-source AR projects at MindInventory: ARFaceTryOn, ARKit face-tracking try-on demos for glasses, lenses, lipstick and a moustache, and ARCarRims, a 3D car-rim visualiser."
       },
       {
         "q": "Can you deliver cross-platform, or native only?",
